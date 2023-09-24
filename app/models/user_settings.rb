@@ -44,6 +44,7 @@ class UserSettings
     setting :contrast, default: 'auto', in: %w(auto high)
     setting :theme_color, default: 'indigo' # TODO: dynamic inclusion checking?
     setting :show_stats_in_feed, default: true
+    setting :mod_webui_styles, default: 'default', in: %w(default compact legacy)
   end
 
   namespace :notification_emails do

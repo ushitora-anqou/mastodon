@@ -37,6 +37,7 @@ class InitialStateSerializer < ActiveModel::Serializer
       store[:display_own_posts] = object_account_user.setting_display_own_posts
       store[:show_stats_in_feed] = object_account_user.settings['web.show_stats_in_feed']
       store[:wrapstodon] = wrapstodon
+      store[:webui_styles] = object_account_user.setting_webui_styles
     else
       store[:auto_play_gif] = Setting.auto_play_gif
       store[:display_media] = Setting.display_media

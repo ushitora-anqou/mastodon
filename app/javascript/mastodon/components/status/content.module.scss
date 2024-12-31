@@ -19,6 +19,11 @@
     margin: -3px 0 0;
   }
 
+  :global(img.emojione) {
+    width: auto;
+    height: 1.3em;
+  }
+
   [data-variant='page'] & {
     @include mixins.type-body-lg;
 

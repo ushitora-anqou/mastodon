@@ -13,6 +13,7 @@ import type { DeployPictureInPictureCallback } from '@/mastodon/actions/picture_
 import { deployPictureInPicture } from '@/mastodon/actions/picture_in_picture';
 import { CollectionPreviewCard } from '@/mastodon/features/collections/components/collection_preview_card';
 import { useExpandedStatus } from '@/mastodon/hooks/useStatus';
+import { cropAttachmentThumbnailsOnTimeline } from '@/mastodon/initial_state';
 import type {
   MediaAttachment,
   MediaAttachmentShape,
@@ -211,7 +212,9 @@ const MediaAttachments: React.FC<{
   ) {
     const width = attachment.meta?.original?.width;
     const height = attachment.meta?.original?.height;
-    if (width && height) {
+    if (cropAttachmentThumbnailsOnTimeline) {
+      aspectRatio = '16 / 9';
+    } else if (width && height) {
       aspectRatio = `${width} / ${height}`;
     }
   } else if (isMediaAttachmentOfType(attachment, 'audio')) {

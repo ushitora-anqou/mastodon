@@ -38,6 +38,7 @@ class InitialStateSerializer < ActiveModel::Serializer
       store[:show_stats_in_feed] = object_account_user.settings['web.show_stats_in_feed']
       store[:wrapstodon] = wrapstodon
       store[:webui_styles] = object_account_user.setting_webui_styles
+      store[:crop_attachment_thumbnails_on_timeline] = object_account_user.setting_crop_attachment_thumbnails_on_timeline
     else
       store[:auto_play_gif] = Setting.auto_play_gif
       store[:display_media] = Setting.display_media
